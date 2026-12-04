@@ -186,6 +186,7 @@
       box.innerHTML = '<p class="comments-hint">评论功能还没启用。等网站上线后，按照《使用指南》里的步骤填好 Giscus 配置，这里就能留言了。</p>';
       return;
     }
+    box.innerHTML = '<p class="comments-hint">评论区已启用 v3 · 登录 GitHub 账号后即可留言。</p>';
     var s = document.createElement('script');
     s.src = 'https://giscus.app/client.js';
     s.async = true;
