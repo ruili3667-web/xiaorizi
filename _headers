@@ -10,3 +10,9 @@
 
 /images/*
   Cache-Control: public, max-age=86400
+
+/*.html
+  Cache-Control: no-cache
+
+/js/*
+  Cache-Control: no-cache
