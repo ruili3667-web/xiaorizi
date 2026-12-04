@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>小日子 · 生活手记</title>
+  <meta name="description" content="记录生活、孩子成长和小幸福的个人网站。">
+  <meta property="og:title" content="小日子 · 生活手记">
+  <meta property="og:description" content="记录生活、孩子成长和小幸福的个人网站。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/hero.jpg">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">☀</span>
+        <span class="brand-text">小日子</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html" aria-current="page">首页</a>
+        <a href="photos.html">照片墙</a>
+        <a href="about.html">关于</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <h1>小日子</h1>
+        <p class="hero-sub">记录生活 · 孩子成长 · 小幸福</p>
+        <img class="hero-img" src="images/hero.jpg" alt="一家人在沙发上一起读绘本的温暖插画" width="1600" height="914">
+      </div>
+    </section>
+
+    <section class="posts-section">
+      <div class="container">
+        <div class="search-box">
+          <label class="visually-hidden" for="search-input">搜索文章</label>
+          <input type="search" id="search-input" placeholder="搜索文章：标题、摘要或正文里的关键词…" autocomplete="off">
+          <p class="search-info" id="search-info" role="status" aria-live="polite"></p>
+        </div>
+        <div class="filter-bar" role="group" aria-label="按分类筛选文章">
+          <button class="filter-btn is-active" data-cat="全部" aria-pressed="true">全部</button>
+          <button class="filter-btn" data-cat="随笔" aria-pressed="false">随笔</button>
+          <button class="filter-btn" data-cat="孩子成长" aria-pressed="false">孩子成长</button>
+          <button class="filter-btn" data-cat="小幸福" aria-pressed="false">小幸福</button>
+          <button class="filter-btn" data-cat="投资笔记" aria-pressed="false">投资笔记</button>
+        </div>
+        <div class="post-grid" id="post-grid" aria-live="polite">
+          <p class="loading">正在加载文章…</p>
+          <noscript><p>本页需要开启 JavaScript 才能显示文章列表。你也可以直接打开 posts 文件夹里的 .md 文件阅读。</p></noscript>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>小日子 · 用心记录每一天</p>
+      <p class="footer-sub">© 2026 · 由 QoderWork 协助搭建</p>
+    </div>
+  </footer>
+
+  <script src="js/site.js"></script>
+</body>
+</html>

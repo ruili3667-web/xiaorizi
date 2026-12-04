@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://ruili3667-web.github.io/xiaorizi/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://ruili3667-web.github.io/xiaorizi/about.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://ruili3667-web.github.io/xiaorizi/photos.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ruili3667-web.github.io/xiaorizi/article.html?post=why-site.md</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://ruili3667-web.github.io/xiaorizi/article.html?post=first-shoes.md</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://ruili3667-web.github.io/xiaorizi/article.html?post=winter-soup.md</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+</urlset>

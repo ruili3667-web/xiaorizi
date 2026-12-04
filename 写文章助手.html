@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>写文章助手 · 小日子</title>
+  <style>
+    :root {
+      --bg: #faf6f0; --card: #fffdf9; --ink: #3b332b; --ink-soft: #6f655b;
+      --accent: #c96f4a; --accent-dark: #a85a39; --sage: #7a8b6f; --line: #e8dfd3;
+      --ok: #5d7a54;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.7; font-size: 16px;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+    h1 {
+      font-family: Georgia, "Noto Serif SC", "Songti SC", serif;
+      font-size: 1.6rem; margin: 0.5rem 0 0.25rem;
+    }
+    .sub { color: var(--ink-soft); margin: 0 0 1.5rem; font-size: 0.95rem; }
+    .step-box {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      padding: 1rem 1.25rem; margin-bottom: 1.25rem; box-shadow: 0 2px 10px rgba(59,51,43,0.06);
+    }
+    .step-title { font-weight: 700; margin: 0 0 0.5rem; }
+    .step-box p { margin: 0.4rem 0; color: var(--ink-soft); font-size: 0.9rem; }
+    button {
+      font-family: inherit; font-size: 1rem; cursor: pointer;
+      border: 1px solid var(--line); background: #fff; color: var(--ink);
+      border-radius: 999px; padding: 0.55rem 1.2rem; min-height: 44px;
+      transition: all 0.15s ease;
+    }
+    button:hover { border-color: var(--accent); color: var(--accent); }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button.primary:hover { background: var(--accent-dark); color: #fff; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .tabs { display: flex; gap: 0.5rem; margin: 1.5rem 0 1rem; flex-wrap: wrap; }
+    .tab {
+      border-radius: 999px; padding: 0.5rem 1.1rem; font-size: 0.95rem;
+      background: var(--card); color: var(--ink-soft);
+    }
+    .tab.is-active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .panel { display: none; }
+    .panel.is-active { display: block; }
+    label.fld { display: block; font-size: 0.9rem; color: var(--ink-soft); margin: 0.9rem 0 0.3rem; }
+    input[type="text"], input[type="date"], input[type="url"], select, textarea {
+      width: 100%; font-family: inherit; font-size: 1rem; color: var(--ink);
+      background: #fff; border: 1px solid var(--line); border-radius: 10px;
+      padding: 0.6rem 0.8rem;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 3px solid var(--sage); outline-offset: 1px; border-color: var(--accent);
+    }
+    textarea { min-height: 260px; line-height: 1.8; resize: vertical; }
+    .row2 { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .row2 > div { flex: 1; min-width: 200px; }
+    .hint { font-size: 0.82rem; color: var(--ink-soft); margin: 0.4rem 0 0; }
+    .status {
+      display: none; margin: 1rem 0; padding: 0.8rem 1rem; border-radius: 10px;
+      font-size: 0.95rem; border: 1px solid;
+    }
+    .status.ok { display: block; background: rgba(93,122,84,0.1); border-color: var(--ok); color: var(--ok); }
+    .status.err { display: block; background: rgba(201,111,74,0.1); border-color: var(--accent); color: var(--accent-dark); }
+    .folder-name { font-weight: 700; color: var(--accent-dark); }
+    .photo-item {
+      display: flex; align-items: center; gap: 0.75rem;
+      border: 1px solid var(--line); border-radius: 10px;
+      padding: 0.6rem 0.75rem; margin-bottom: 0.6rem; background: #fff;
+    }
+    .photo-item img {
+      width: 64px; height: 64px; object-fit: cover; border-radius: 8px; flex: none;
+    }
+    .photo-item .cap-input { flex: 1; }
+    .photo-item .rm { flex: none; border-radius: 8px; padding: 0.3rem 0.7rem; font-size: 0.85rem; min-height: 36px; }
+    .warn { background: rgba(201,111,74,0.08); border: 1px dashed var(--accent); border-radius: 10px; padding: 0.8rem 1rem; font-size: 0.9rem; color: var(--accent-dark); margin-bottom: 1rem; display: none; }
+    .btn-row { display: flex; gap: 0.75rem; margin-top: 1.1rem; flex-wrap: wrap; }
+    hr.sep { border: none; border-top: 1px solid var(--line); margin: 1.5rem 0 0.5rem; }
+    code { background: rgba(59,51,43,0.07); border-radius: 4px; padding: 0.1rem 0.35rem; font-size: 0.88em; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>写文章助手</h1>
+    <p class="sub">给小日子网站用的本地小工具：在这里写文章、传照片、加视频，点一下保存就进网站了。以后发文不用再碰代码。<br>打开方式：双击文件夹里的「预览网站.bat」。</p>
+
+    <div class="warn" id="no-api"></div>
+
+    <div class="step-box">
+      <p class="step-title">第 0 步 · 找到你的网站文件夹</p>
+      <p>点下面的按钮，选中你电脑上的「小日子网站」文件夹（只需要选一次）。<br>注意：要选最外面那一层——里面能看到 index.html 和 posts.txt 的文件夹，不要进到 posts 等子文件夹里。</p>
+      <button id="pick-folder" type="button">选择网站文件夹</button>
+      <p>已选择：<span class="folder-name" id="folder-label">还没选</span></p>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab is-active" id="tab-article" type="button" role="tab" aria-selected="true">写文章</button>
+      <button class="tab" id="tab-photo" type="button" role="tab" aria-selected="false">传照片</button>
+      <button class="tab" id="tab-video" type="button" role="tab" aria-selected="false">加视频</button>
+    </div>
+
+    <div class="status" id="status"></div>
+
+    <!-- 写文章 -->
+    <section class="panel is-active" id="panel-article">
+      <div class="row2">
+        <div>
+          <label class="fld" for="f-date">日期</label>
+          <input type="date" id="f-date">
+        </div>
+        <div>
+          <label class="fld" for="f-cat">分类</label>
+          <select id="f-cat">
+            <option>随笔</option>
+            <option>孩子成长</option>
+            <option>小幸福</option>
+            <option>投资笔记</option>
+          </select>
+        </div>
+      </div>
+      <label class="fld" for="f-title">标题</label>
+      <input type="text" id="f-title" placeholder="比如：那天的晚霞">
+      <label class="fld" for="f-summary">摘要（首页卡片上的一句话，可不填）</label>
+      <input type="text" id="f-summary" placeholder="比如：下班路上看到整片天都是粉色的。">
+      <label class="fld" for="f-body">正文</label>
+      <textarea id="f-body" placeholder="直接写就行，不用管格式。段落之间空一行；想加小标题就在一行开头写「## 小标题」；想引用别人的话在开头写「> 」"></textarea>
+      <p class="hint">正文就是纯文字，和发微信差不多。想配图、配视频，用下面两个按钮。</p>
+      <div class="btn-row">
+        <button id="add-img" type="button">插入图片</button>
+        <button id="add-video" type="button">插入视频（B 站链接）</button>
+        <input type="file" id="img-input" accept="image/*" multiple hidden>
+      </div>
+      <hr class="sep">
+      <div class="btn-row">
+        <button class="primary" id="save-article" type="button">保存文章</button>
+      </div>
+      <p class="hint">保存后：双击文件夹里的「预览网站.bat」就能看到效果；网站上线后，把整个文件夹重新上传一遍即可。</p>
+    </section>
+
+    <!-- 传照片 -->
+    <section class="panel" id="panel-photo">
+      <label class="fld" for="p-date">日期</label>
+      <input type="date" id="p-date">
+      <div class="btn-row">
+        <button id="pick-photos" type="button">选择照片（可以多选）</button>
+        <input type="file" id="photo-input" accept="image/*" multiple hidden>
+      </div>
+      <p class="hint">照片会存进网站的 images/photos 文件夹，出现在「照片墙」页面。每张可以写一句说明。</p>
+      <div id="photo-list"></div>
+      <hr class="sep">
+      <div class="btn-row">
+        <button class="primary" id="save-photos" type="button" disabled>保存到照片墙</button>
+      </div>
+    </section>
+
+    <!-- 加视频 -->
+    <section class="panel" id="panel-video">
+      <div class="row2">
+        <div>
+          <label class="fld" for="v-date">日期</label>
+          <input type="date" id="v-date">
+        </div>
+        <div>
+          <label class="fld" for="v-title">标题</label>
+          <input type="text" id="v-title" placeholder="比如：孩子的第一次表演">
+        </div>
+      </div>
+      <label class="fld" for="v-url">B 站视频链接</label>
+      <input type="url" id="v-url" placeholder="https://www.bilibili.com/video/BVxxxxxxxxxx">
+      <p class="hint">视频先传到 B 站（bilibili.com），把视频页的链接粘过来就行。网站里不直接存视频文件，播放走 B 站，不占你的空间。</p>
+      <hr class="sep">
+      <div class="btn-row">
+        <button class="primary" id="save-video" type="button">保存到视频区</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var dirHandle = null;
+
+    /* ---------- 工具函数 ---------- */
+
+    function todayStr() {
+      var d = new Date();
+      var m = String(d.getMonth() + 1).padStart(2, '0');
+      var day = String(d.getDate()).padStart(2, '0');
+      return d.getFullYear() + '-' + m + '-' + day;
+    }
+
+    function sanitizeName(name) {
+      var n = String(name).replace(/[\\/:*?"<>|#()\[\]\u0000-\u001f]/g, '').replace(/\s+/g, '-').replace(/[.\-]+$/, '').trim();
+      if (n.length > 60) n = n.slice(0, 60);
+      return n || 'untitled';
+    }
+
+    function cleanField(s) {
+      return String(s).replace(/[\r\n|]/g, '／').trim();
+    }
+
+    function setStatus(msg, ok) {
+      var el = document.getElementById('status');
+      el.textContent = msg;
+      el.className = 'status ' + (ok ? 'ok' : 'err');
+    }
+    function clearStatus() {
+      var el = document.getElementById('status');
+      el.className = 'status';
+      el.textContent = '';
+    }
+
+    async function getSubDir(parts, create) {
+      var h = dirHandle;
+      for (var i = 0; i < parts.length; i++) {
+        h = await h.getDirectoryHandle(parts[i], { create: !!create });
+      }
+      return h;
+    }
+
+    async function writeText(relParts, name, content) {
+      var dir = await getSubDir(relParts, true);
+      var fh = await dir.getFileHandle(name, { create: true });
+      var w = await fh.createWritable();
+      await w.write(new Blob([content], { type: 'text/plain;charset=utf-8' }));
+      await w.close();
+    }
+
+    async function readText(relParts, name) {
+      var dir = await getSubDir(relParts, false);
+      var fh = await dir.getFileHandle(name);
+      var f = await fh.getFile();
+      return f.text();
+    }
+
+    async function uniqueName(dir, name) {
+      try {
+        await dir.getFileHandle(name);
+      } catch (e) {
+        if (e.name === 'NotFoundError') return name; // 不存在，直接用
+        throw e;
+      }
+      var dot = name.lastIndexOf('.');
+      var base = dot > 0 ? name.slice(0, dot) : name;
+      var ext = dot > 0 ? name.slice(dot) : '';
+      for (var i = 1; i < 100; i++) {
+        var candidate = base + '-' + i + ext;
+        try {
+          await dir.getFileHandle(candidate);
+        } catch (e2) {
+          if (e2.name === 'NotFoundError') return candidate;
+          throw e2;
+        }
+      }
+      return base + '-' + Date.now() + ext;
+    }
+
+    async function writeBinary(relParts, name, blob) {
+      var dir = await getSubDir(relParts, true);
+      var finalName = await uniqueName(dir, name);
+      var fh = await dir.getFileHandle(finalName, { create: true });
+      var w = await fh.createWritable();
+      await w.write(blob);
+      await w.close();
+      return finalName;
+    }
+
+    function appendLine(oldText, line) {
+      var t = (oldText || '').replace(/\s+$/, '');
+      return (t ? t + '\n' : '') + line + '\n';
+    }
+
+    /* ---------- 第 0 步：选文件夹 ---------- */
+
+    var pickBtn = document.getElementById('pick-folder');
+    var folderLabel = document.getElementById('folder-label');
+    var warnEl = document.getElementById('no-api');
+    var apiOk = !!window.showDirectoryPicker;
+    var onFile = location.protocol === 'file:';
+
+    if (onFile) {
+      warnEl.style.display = 'block';
+      warnEl.innerHTML =
+        '你是直接双击打开的这个文件，这种打开方式浏览器不允许选择文件夹（安全限制）。<br>' +
+        '正确方式：双击文件夹里的「预览网站.bat」，浏览器会自动打开两个页面，其中一个就是本工具（地址以 http://localhost:8321 开头），在那个页面里就能正常使用。<br>' +
+        '预览服务器已经在运行时，也可以直接<a href="http://localhost:8321/%E5%86%99%E6%96%87%E7%AB%A0%E5%8A%A9%E6%89%8B.html">点这里打开可用版本</a>。';
+      pickBtn.disabled = true;
+    } else if (!apiOk) {
+      warnEl.style.display = 'block';
+      warnEl.innerHTML = '你的浏览器不支持这个工具。请改用 Edge 或 Chrome 打开本页面。也可以按《使用指南》里的手动方法发文章。';
+      pickBtn.disabled = true;
+    }
+
+    pickBtn.addEventListener('click', async function () {
+      try {
+        dirHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
+        // 检查是否选对了文件夹：网站根目录里应该有 index.html 和 posts.txt
+        var valid = false;
+        try {
+          await dirHandle.getFileHandle('index.html');
+          await dirHandle.getFileHandle('posts.txt');
+          valid = true;
+        } catch (e) { valid = false; }
+        if (!valid) {
+          dirHandle = null;
+          folderLabel.textContent = '还没选（刚才选错了）';
+          setStatus('选错了：请选中「小日子网站」这个文件夹本身——能看到 index.html 和 posts.txt 的那一层，不要进到 posts 等子文件夹里。', false);
+          return;
+        }
+        folderLabel.textContent = dirHandle.name;
+        setStatus('已选中「' + dirHandle.name + '」，可以开始写了。', true);
+      } catch (e) {
+        if (e.name !== 'AbortError') setStatus('选择文件夹时出错了：' + e.message, false);
+      }
+    });
+
+    function needFolder() {
+      if (dirHandle) return true;
+      setStatus('请先完成第 0 步：选择网站文件夹。', false);
+      return false;
+    }
+
+    /* ---------- 标签切换 ---------- */
+
+    var tabs = [document.getElementById('tab-article'), document.getElementById('tab-photo'), document.getElementById('tab-video')];
+    var panels = [document.getElementById('panel-article'), document.getElementById('panel-photo'), document.getElementById('panel-video')];
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () {
+        tabs.forEach(function (t, j) {
+          t.classList.toggle('is-active', i === j);
+          t.setAttribute('aria-selected', i === j ? 'true' : 'false');
+          panels[j].classList.toggle('is-active', i === j);
+        });
+      });
+    });
+
+    /* ---------- 写文章 ---------- */
+
+    document.getElementById('f-date').value = todayStr();
+
+    function insertAtCursor(textarea, text) {
+      var pos = textarea.selectionStart !== undefined ? textarea.selectionStart : textarea.value.length;
+      var before = textarea.value.slice(0, pos);
+      var after = textarea.value.slice(pos);
+      var needNl = before && !/\n\s*$/.test(before) ? '\n\n' : '';
+      textarea.value = before + needNl + text + (after ? '\n\n' + after : '');
+      textarea.focus();
+    }
+
+    var imgInput = document.getElementById('img-input');
+    document.getElementById('add-img').addEventListener('click', function () {
+      imgInput.value = '';
+      imgInput.click();
+    });
+
+    imgInput.addEventListener('change', async function () {
+      if (!imgInput.files.length) return;
+      if (!needFolder()) return;
+      clearStatus();
+      var body = document.getElementById('f-body');
+      var lines = [];
+      for (var i = 0; i < imgInput.files.length; i++) {
+        var f = imgInput.files[i];
+        var name = await writeBinary(['images'], sanitizeName(f.name), new Blob([await f.arrayBuffer()], { type: f.type || 'image/jpeg' }));
+        lines.push('![' + name + '](images/' + name + ')');
+      }
+      insertAtCursor(body, lines.join('\n\n'));
+      setStatus('图片已放进 images 文件夹，并在正文里插好了位置。', true);
+    });
+
+    function biliEmbedUrl(url) {
+      var bv = url.match(/BV[0-9A-Za-z]{10}/);
+      if (bv) return 'https://player.bilibili.com/player.html?bvid=' + bv[0] + '&page=1&high_quality=1';
+      var av = url.match(/av(\d+)/i);
+      if (av) return 'https://player.bilibili.com/player.html?aid=' + av[1] + '&page=1&high_quality=1';
+      return null;
+    }
+
+    document.getElementById('add-video').addEventListener('click', function () {
+      var url = window.prompt('粘贴 B 站视频页链接：');
+      if (!url) return;
+      var embed = biliEmbedUrl(url.trim());
+      if (!embed) {
+        setStatus('这个链接看起来不是 B 站视频链接，直接把它粘到正文里也行。', false);
+        return;
+      }
+      var html = '<iframe src="' + embed + '" scrolling="no" frameborder="no" framespacing="0" allowfullscreen="true" width="100%" height="480" loading="lazy"></iframe>';
+      insertAtCursor(document.getElementById('f-body'), html);
+      setStatus('视频已插到正文里。', true);
+    });
+
+    document.getElementById('save-article').addEventListener('click', async function () {
+      if (!needFolder()) return;
+      var date = document.getElementById('f-date').value || todayStr();
+      var cat = document.getElementById('f-cat').value;
+      var title = document.getElementById('f-title').value.trim();
+      var summary = document.getElementById('f-summary').value.trim();
+      var body = document.getElementById('f-body').value.trim();
+      if (!title) { setStatus('请先写一个标题。', false); return; }
+      if (!body) { setStatus('正文还是空的，写点什么吧。', false); return; }
+      try {
+        var cleanTitle = cleanField(title);
+        var postsDir = await getSubDir(['posts'], true);
+        var file = await uniqueName(postsDir, sanitizeName(date + '-' + cleanTitle) + '.md');
+        var content = '# ' + cleanTitle + '\n\n' + body + '\n';
+        await writeText(['posts'], file, content);
+        var oldManifest = '';
+        try { oldManifest = await readText([], 'posts.txt'); } catch (e) { if (e.name !== 'NotFoundError') throw e; }
+        var line = date + '|' + cleanField(cat) + '|' + cleanTitle + '|' + file + '|' + cleanField(summary || cleanTitle);
+        await writeText([], 'posts.txt', appendLine(oldManifest, line));
+        setStatus('保存成功！文章已写入 posts/' + file + '，并登记进了 posts.txt。双击「预览网站.bat」就能看到。上线后把整个文件夹重新上传即可。', true);
+      } catch (e) {
+        setStatus('保存失败：' + e.message, false);
+      }
+    });
+
+    /* ---------- 传照片 ---------- */
+
+    document.getElementById('p-date').value = todayStr();
+    var pendingPhotos = []; // {file, caption}
+
+    var photoInput = document.getElementById('photo-input');
+    document.getElementById('pick-photos').addEventListener('click', function () {
+      photoInput.value = '';
+      photoInput.click();
+    });
+
+    function renderPhotoList() {
+      var list = document.getElementById('photo-list');
+      if (!pendingPhotos.length) {
+        list.innerHTML = '<p class="hint">还没选照片。</p>';
+        document.getElementById('save-photos').disabled = true;
+        return;
+      }
+      list.innerHTML = '';
+      pendingPhotos.forEach(function (item, i) {
+        var div = document.createElement('div');
+        div.className = 'photo-item';
+        var img = document.createElement('img');
+        if (!item.url) item.url = URL.createObjectURL(item.file);
+        img.src = item.url;
+        img.alt = item.file.name;
+        var cap = document.createElement('input');
+        cap.type = 'text';
+        cap.className = 'cap-input';
+        cap.placeholder = '写一句说明（可不填）';
+        cap.value = item.caption;
+        cap.addEventListener('input', function () { item.caption = cap.value; });
+        var rm = document.createElement('button');
+        rm.type = 'button';
+        rm.className = 'rm';
+        rm.textContent = '移除';
+        rm.addEventListener('click', function () {
+          if (item.url) URL.revokeObjectURL(item.url);
+          pendingPhotos.splice(i, 1);
+          renderPhotoList();
+        });
+        div.appendChild(img);
+        div.appendChild(cap);
+        div.appendChild(rm);
+        list.appendChild(div);
+      });
+      document.getElementById('save-photos').disabled = false;
+    }
+
+    photoInput.addEventListener('change', function () {
+      for (var i = 0; i < photoInput.files.length; i++) {
+        pendingPhotos.push({ file: photoInput.files[i], caption: '' });
+      }
+      renderPhotoList();
+    });
+
+    document.getElementById('save-photos').addEventListener('click', async function () {
+      if (!needFolder()) return;
+      if (!pendingPhotos.length) { setStatus('先选几张照片。', false); return; }
+      var date = document.getElementById('p-date').value || todayStr();
+      try {
+        var oldManifest = '';
+        try { oldManifest = await readText([], 'photos.txt'); } catch (e) { if (e.name !== 'NotFoundError') throw e; }
+        var newText = oldManifest;
+        for (var i = 0; i < pendingPhotos.length; i++) {
+          var item = pendingPhotos[i];
+          var name = await writeBinary(['images', 'photos'], sanitizeName(item.file.name), new Blob([await item.file.arrayBuffer()], { type: item.file.type || 'image/jpeg' }));
+          var caption = cleanField(item.caption.trim() || item.file.name);
+          newText = appendLine(newText, date + '|images/photos/' + name + '|' + caption);
+        }
+        await writeText([], 'photos.txt', newText);
+        pendingPhotos.forEach(function (p) { if (p.url) URL.revokeObjectURL(p.url); });
+        pendingPhotos = [];
+        renderPhotoList();
+        setStatus('保存成功！照片已放进照片墙，双击「预览网站.bat」去 photos 页面看看。', true);
+      } catch (e) {
+        setStatus('保存失败：' + e.message, false);
+      }
+    });
+
+    /* ---------- 加视频 ---------- */
+
+    document.getElementById('v-date').value = todayStr();
+
+    document.getElementById('save-video').addEventListener('click', async function () {
+      if (!needFolder()) return;
+      var date = document.getElementById('v-date').value || todayStr();
+      var title = document.getElementById('v-title').value.trim();
+      var url = document.getElementById('v-url').value.trim();
+      if (!title) { setStatus('请写一个标题。', false); return; }
+      if (!url) { setStatus('请粘贴 B 站视频链接。', false); return; }
+      if (!biliEmbedUrl(url)) { setStatus('链接看起来不是 B 站视频链接，请检查一下。', false); return; }
+      try {
+        var oldManifest = '';
+        try { oldManifest = await readText([], 'videos.txt'); } catch (e) { if (e.name !== 'NotFoundError') throw e; }
+        await writeText([], 'videos.txt', appendLine(oldManifest, date + '|' + url + '|' + cleanField(title)));
+        setStatus('保存成功！视频已加到照片墙页面。', true);
+        document.getElementById('v-title').value = '';
+        document.getElementById('v-url').value = '';
+      } catch (e) {
+        setStatus('保存失败：' + e.message, false);
+      }
+    });
+  })();
+  </script>
+</body>
+</html>

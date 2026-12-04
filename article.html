@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>文章 · 小日子</title>
+  <meta name="description" content="小日子 · 生活手记的文章阅读页。">
+  <meta property="og:type" content="article">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">☀</span>
+        <span class="brand-text">小日子</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="photos.html">照片墙</a>
+        <a href="about.html">关于</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="article-page">
+      <div class="container article-inner">
+        <header class="article-header">
+          <p class="article-meta">
+            <span class="badge" id="article-category">随笔</span>
+            <time id="article-date">2026-11-26</time>
+          </p>
+          <h1 id="article-title">正在加载…</h1>
+        </header>
+        <div class="article-body" id="article-body">
+          <p class="loading">正在加载文章…</p>
+          <noscript><p>本页需要开启 JavaScript 才能显示文章内容。你也可以直接打开 posts 文件夹里的 .md 文件阅读。</p></noscript>
+        </div>
+        <section class="comments-section" aria-label="评论">
+          <h2>评论</h2>
+          <div id="comments-box"></div>
+        </section>
+        <p class="back-link"><a href="index.html">← 返回首页</a></p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>小日子 · 用心记录每一天</p>
+      <p class="footer-sub">© 2026 · 由 QoderWork 协助搭建</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

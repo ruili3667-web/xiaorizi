@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>照片墙 · 小日子</title>
+  <meta name="description" content="小日子的照片墙：生活里的光，孩子长大的样子。">
+  <meta property="og:title" content="照片墙 · 小日子">
+  <meta property="og:description" content="小日子的照片墙：生活里的光，孩子长大的样子。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/hero.jpg">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">☀</span>
+        <span class="brand-text">小日子</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="photos.html" aria-current="page">照片墙</a>
+        <a href="about.html">关于</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="photo-wall-section">
+      <div class="container">
+        <h1>照片墙</h1>
+        <p class="photo-intro">生活里的光，孩子长大的样子，都在这里。</p>
+
+        <h2 class="photo-subhead">照片</h2>
+        <div class="photo-grid" id="photo-grid" aria-live="polite">
+          <p class="loading">正在加载照片…</p>
+          <noscript><p>本页需要开启 JavaScript 才能显示照片。</p></noscript>
+        </div>
+
+        <h2 class="photo-subhead video-subhead">视频</h2>
+        <div class="video-grid" id="video-grid" aria-live="polite">
+          <p class="loading">正在加载视频…</p>
+          <noscript><p>本页需要开启 JavaScript 才能显示视频。</p></noscript>
+        </div>
+
+        <p class="back-link"><a href="index.html">← 返回首页</a></p>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="查看大图">
+    <button class="lightbox-btn lightbox-close" id="lb-close" aria-label="关闭大图">×</button>
+    <button class="lightbox-btn lightbox-prev" id="lb-prev" aria-label="上一张">‹</button>
+    <img id="lb-img" alt="">
+    <button class="lightbox-btn lightbox-next" id="lb-next" aria-label="下一张">›</button>
+    <p class="lightbox-cap" id="lb-cap"></p>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>小日子 · 用心记录每一天</p>
+      <p class="footer-sub">© 2026 · 由 QoderWork 协助搭建</p>
+    </div>
+  </footer>
+
+  <script src="js/site.js"></script>
+</body>
+</html>
