@@ -15,10 +15,10 @@
      3. 打开 https://giscus.app 按提示填入仓库，复制生成的四个值填到下面
      在没填好之前，文章页会显示"评论功能还没启用"的提示，不影响其它功能。 */
   var GISCUS = {
-    repo: 'YOUR-GITHUB-USERNAME/YOUR-REPO',
-    repoId: 'YOUR-REPO-ID',
+    repo: 'ruili3667-web/xiaorizi',
+    repoId: 'R_kgDOWG63sA',
     category: 'Announcements',
-    categoryId: 'YOUR-CATEGORY-ID'
+    categoryId: 'DIC_kwDOWG63sM4DMqTt'
   };
 
   /* ============ 公共工具 ============ */
@@ -180,8 +180,8 @@
   function initGiscus() {
     var box = document.getElementById('comments-box');
     if (!box) return;
-    var configured = GISCUS.repo && GISCUS.repo !== 'YOUR-GITHUB-USERNAME/YOUR-REPO' &&
-      GISCUS.repoId && GISCUS.repoId !== 'YOUR-REPO-ID' && GISCUS.categoryId !== 'YOUR-CATEGORY-ID';
+    var configured = GISCUS.repo && GISCUS.repo !== 'ruili3667-web/xiaorizi' &&
+      GISCUS.repoId && GISCUS.repoId !== 'R_kgDOWG63sA' && GISCUS.categoryId !== 'DIC_kwDOWG63sM4DMqTt';
     if (!configured) {
       box.innerHTML = '<p class="comments-hint">评论功能还没启用。等网站上线后，按照《使用指南》里的步骤填好 Giscus 配置，这里就能留言了。</p>';
       return;
