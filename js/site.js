@@ -248,7 +248,6 @@
     }).then(function (md) {
       marked.setOptions({ gfm: true, breaks: false });
       body.innerHTML = marked.parse(md);
-      initGiscus();
     }).catch(function (err) {
       body.innerHTML = '<p class="empty-hint">文章加载失败了（' + escapeHtml(err.message) + '），回<a href="index.html">首页</a>看看吧。</p>';
     });
